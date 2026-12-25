@@ -1,45 +1,3 @@
-//plugins {
-//	id 'java'
-//	id 'org.springframework.boot' version '4.2.1'
-//	id 'io.spring.dependency-management' version '1.1.7'
-//}
-//
-//group = 'com.example'
-//version = '0.0.1-SNAPSHOT'
-//
-//java {
-//	toolchain {
-//		languageVersion = JavaLanguageVersion.of(21)
-//	}
-//}
-//
-//repositories {
-//	mavenCentral()
-//}
-//
-//dependencies {
-//	implementation 'org.springframework.boot:spring-boot-starter'
-//	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-//	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-//	// Lombok
-//	compileOnly 'org.projectlombok:lombok'
-//	annotationProcessor 'org.projectlombok:lombok'
-//
-//	// Apache Kafka
-//	implementation 'org.springframework.kafka:spring-kafka'
-//
-//	// PostgreSQL
-//	runtimeOnly 'org.postgresql:postgresql'
-//
-//	// Jackson (JSON Processing)
-//	implementation 'com.fasterxml.jackson.core:jackson-databind'
-//}
-//
-//tasks.named('test') {
-//	useJUnitPlatform()
-//}
-
-
 plugins {
     id 'java'
     id 'org.springframework.boot' version '4.2.1'
@@ -59,44 +17,20 @@ repositories {
     mavenCentral()
 }
 
-//dependencies {
-//    implementation 'org.springframework.boot:spring-boot-starter'
-//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-//
-//    // Lombok
-//    compileOnly 'org.projectlombok:lombok'
-//    annotationProcessor 'org.projectlombok:lombok'
-//
-//    // Apache Kafka
-//    implementation 'org.springframework.kafka:spring-kafka'
-//
-//    // PostgreSQL
-//    runtimeOnly 'org.postgresql:postgresql'
-//
-//    // Jackson (JSON Processing)
-//    implementation 'com.fasterxml.jackson.core:jackson-databind'
-//
-//    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-//}
-
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
 
-    // Lombok
+    // Boot 4 starter enables KafkaAutoConfiguration (KafkaTemplate, ConsumerFactory, @EnableKafka)
+    // Boot 4 uses Jackson 3 (tools.jackson.*) with java.time support built in.
+    implementation 'org.springframework.boot:spring-boot-starter-kafka'
+
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
-    // Apache Kafka (Boot 4 starter enables KafkaAutoConfiguration + @EnableKafka)
-    implementation 'org.springframework.boot:spring-boot-starter-kafka'
-
-    // PostgreSQL
     runtimeOnly 'org.postgresql:postgresql'
-
-    // Jackson (JSON Processing)
-    implementation 'com.fasterxml.jackson.core:jackson-databind'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

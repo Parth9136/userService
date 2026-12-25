@@ -1,47 +1,3 @@
-#spring:
-#  config:
-#    import: optional:file:.env[.properties]
-#
-#  application:
-#    name: UserService
-#
-#  datasource:
-#    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
-#    username: ${DB_USERNAME:postgres}
-#    password: ${DB_PASSWORD}
-#    driver-class-name: org.postgresql.Driver
-#
-#  jpa:
-#    hibernate:
-#      ddl-auto: update
-#    show-sql: true
-#    properties:
-#      hibernate:
-#        format_sql: true
-#
-#  kafka:
-#    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-#
-#    topic:
-#      name: testing_json
-#
-#    consumer:
-#      group-id: user-service-group
-#      auto-offset-reset: earliest
-#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-#      value-deserializer: userService.deserializer.UserInfoDeserializer
-#      properties:
-#        spring.json.trusted.packages: "*"
-#
-#server:
-#  port: 8081
-#
-#jwt:
-#  secret: ${JWT_SECRET}
-#  access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:60000}
-#  refresh-token-expiration-ms: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:600000}
-
-
 spring:
   config:
     import: optional:file:.env[.properties]
@@ -58,6 +14,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    open-in-view: false
     show-sql: true
     properties:
       hibernate:
@@ -65,13 +22,30 @@ spring:
 
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-    topic:
-      name: testing_json
+
     consumer:
       group-id: user-service-group
       auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 10
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: userService.deserializer.UserInfoDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: userService.messaging.UserEventDeserializer
+        max.poll.interval.ms: 300000
+
+    listener:
+      ack-mode: record
+      auto-startup: true
+
+app:
+  kafka:
+    topic:
+      user-created: ${KAFKA_TOPIC_USER_CREATED:user.created.v1}
+      profile-events: ${KAFKA_TOPIC_PROFILE_EVENTS:user.profile.events.v1}
+    dlt:
+      retries: 2
+      backoff-ms: 1000
 
 server:
   port: 8081
