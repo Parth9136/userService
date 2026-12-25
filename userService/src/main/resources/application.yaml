@@ -1,3 +1,47 @@
+#spring:
+#  config:
+#    import: optional:file:.env[.properties]
+#
+#  application:
+#    name: UserService
+#
+#  datasource:
+#    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+#    username: ${DB_USERNAME:postgres}
+#    password: ${DB_PASSWORD}
+#    driver-class-name: org.postgresql.Driver
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#    properties:
+#      hibernate:
+#        format_sql: true
+#
+#  kafka:
+#    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+#
+#    topic:
+#      name: testing_json
+#
+#    consumer:
+#      group-id: user-service-group
+#      auto-offset-reset: earliest
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: userService.deserializer.UserInfoDeserializer
+#      properties:
+#        spring.json.trusted.packages: "*"
+#
+#server:
+#  port: 8081
+#
+#jwt:
+#  secret: ${JWT_SECRET}
+#  access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:60000}
+#  refresh-token-expiration-ms: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:600000}
+
+
 spring:
   config:
     import: optional:file:.env[.properties]
@@ -21,22 +65,13 @@ spring:
 
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-
     topic:
       name: testing_json
-
     consumer:
       group-id: user-service-group
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: userService.deserializer.UserInfoDeserializer
-      properties:
-        spring.json.trusted.packages: "*"
 
 server:
   port: 8081
-
-jwt:
-  secret: ${JWT_SECRET}
-  access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:60000}
-  refresh-token-expiration-ms: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:600000}
